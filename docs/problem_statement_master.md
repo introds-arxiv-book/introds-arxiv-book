@@ -233,28 +233,28 @@ Số lượng bài báo gán nhãn được tính theo công thức phụ thuộ
    - Để cào đủ 25.000 bài báo có dừng 3 giây/lần tải, tổng thời gian mạng tối thiểu là **hơn 84 giờ liên tục**.  
    - Google Colab miễn phí ngắt kết nối cưỡng bức sau **tối đa 12 giờ**.  
    - Do đó, việc yêu cầu cào toàn bộ 25.000 bài trong một phiên Colab duy nhất là **bất khả thi về mặt vật lý**.
-   - Tại buổi Q&A, Giảng viên đã giải thích: Sinh viên được phép chia nhiều phiên, lưu log thời gian đối chiếu; đồng thời phép đo hiệu năng chuẩn hóa trên Colab được thực hiện thông qua **mẫu đo đạc chuẩn (Calibrated Benchmark Sample)**.
+   - Tại buổi Q&A (M1 câu 15 và câu 16), Giảng viên quy định rõ: sinh viên được phép dùng mẫu nhỏ (`--limit 20`) để thử nghiệm ban đầu, nhưng **kết quả benchmark cuối cùng trên Google Colab CPU-only bắt buộc phải chạy trên trọn bộ dữ liệu được giao** (5.000 bài/thành viên, tổng 25.000 bài toàn nhóm), có thể chia nhiều phiên kèm lưu giữ đầy đủ nhật ký thời gian từng phiên để đối chiếu.
 
 ### 6.3. Cần làm những gì trên Google Colab để đạt điểm tối đa?
 
 #### Nhiệm vụ 1: Đo kiểm hiệu năng Milestone 1 (Crawler Performance)
 - Mở Colab ở chế độ `CPU-only`.
-- Chạy công cụ `src/benchmark.py` bọc ngoài 4 giai đoạn trên mẫu 20 bài báo của một thành viên (`--limit 20`):
-  1. `discovery`: Đo thời gian phân giải danh sách và RAM tiêu thụ.
-  2. `download`: Đo RAM đỉnh qua hàm nhân `getrusage` (trên Linux Colab đạt ~58,89 MB), thời gian thực tế (~503 giây).
-  3. `corpus_builder`: Đo thời gian giải nén và lọc TeX (~0,7 giây).
-  4. `reference_builder`: Đo thời gian gọi Semantic Scholar API (~3,1 giây).
-- Xuất ra 4 dòng kết quả thực nghiệm trong `logs/benchmark_runs.csv` với trường `testbed` mang nhãn `Linux-... (Python 3.x, RAM 12.7GB)`.
-- Đưa bảng và phân tích này vào sổ tay [03-performance.ipynb](file:///d:/introds-arxiv-project/book/milestone1/03-performance.ipynb).
+- Dùng mẫu thử nghiệm 20 bài (`--limit 20`) để kiểm chứng nhanh cấu hình `src/benchmark.py`, sau đó chạy đo kiểm chính thức trên **trọn bộ 5.000 bài báo/thành viên** (chia phiên khi cần thiết và lưu đủ log đối chiếu) cho 4 giai đoạn:
+  1. `discovery`: Đo thời gian phân giải danh sách và RAM tiêu thụ (đọc trực tiếp từ các tệp `*_benchmark.csv`).
+  2. `download`: Đo RAM đỉnh qua hàm nhân `getrusage`, tổng thời gian thực tế và dung lượng lưu trữ.
+  3. `corpus_builder`: Đo thời gian giải nén và lọc mã nguồn TeX/Bib.
+  4. `reference_builder`: Đo thời gian gọi Semantic Scholar API.
+- Xuất toàn bộ các dòng kết quả thực nghiệm trong `data/benchmark_runs.csv` với trường `testbed` mang nhãn `Linux-... (Python 3.x, RAM 12.7GB)`.
+- Đưa bảng tổng hợp 5 thành viên và phân tích vào sổ tay [02-statistics.ipynb](../milestone1/02-statistics.ipynb) và [03-performance.ipynb](../milestone1/03-performance.ipynb).
 
 #### Nhiệm vụ 2: Đo kiểm hiệu năng Milestone 2 (Parser Performance)
 - Tương tự như Milestone 1, khi hoàn thiện bộ phân tích cú pháp `src/parse_main.py`:
-- Chạy `benchmark.py` trên Google Colab CPU-only để đo:
+- Chạy `benchmark.py` trên Google Colab CPU-only cho **trọn bộ dữ liệu 5.000 bài/thành viên** (tổng 25.000 bài) để đo 4 chỉ số bắt buộc:
   - Thời gian thực thi toàn trình (end-to-end wall time).
   - Thời gian trung bình để bóc tách 1 bài báo (average time per publication).
   - Bộ nhớ RAM đỉnh của bộ bóc tách (maximum RAM used).
   - Dung lượng lưu trữ đầu ra sau khi khử trùng lặp.
-- Đưa bảng so sánh vào sổ tay `milestone2/02-standardization.ipynb`.
+- Đưa bảng báo cáo toàn bộ 5 thành viên và đối sánh `--workers 1` vs `--workers 2` vào sổ tay [03-parser-performance.ipynb](../milestone2/03-parser-performance.ipynb).
 
 #### Nhiệm vụ 3: Lưu trữ và đối soát nhật ký phiên chạy
 - Mọi lần thực thi trên Colab nên liên kết với Google Drive (`drive.mount('/content/drive')`) để lưu lại nhật ký thời gian và dữ liệu, phục vụ minh chứng tính tái lập (reproducibility) của đồ án.

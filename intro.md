@@ -50,7 +50,7 @@ Tài liệu được biên soạn dưới dạng sách tương tác (Jupyter Boo
 - **Giai đoạn 2 — Bóc tách dữ liệu:**
   - [01. Thu thập đa tệp và bóc tách cấu trúc phân cấp](milestone2/01-parsing.ipynb): Dò tìm tệp gốc, duyệt đệ quy cây nhúng mã nguồn TeX đa tệp, loại bỏ tệp thừa, và suy luận tự động cấp bậc phân mục.
   - [02. Chuẩn hóa văn bản, công thức toán học và khử trùng lặp dữ liệu](milestone2/02-standardization.ipynb): Chuẩn hóa cú pháp LaTeX, quy chuẩn công thức toán học nội dòng và khối, sinh định danh phần tử phục vụ khử trùng lặp tự động, và đánh giá trên tập dữ liệu kiểm định gán nhãn thủ công.
-  - [03. Bóc tách trích dẫn BibTeX, hợp nhất đa phiên bản và đánh giá chất lượng](milestone2/03-evaluation.ipynb): Bóc tách trích dẫn BibTeX, chuyển đổi bibitem tự do bằng biểu thức chính quy, hợp nhất trích dẫn liên phiên bản bằng kỹ thuật gom cụm bắc cầu, và đánh giá khách quan trên tập đối sánh tự nhiên.
+  - [03. Đánh giá hiệu năng bộ phân tích cú pháp (Parser Performance)](milestone2/03-parser-performance.ipynb): Đo kiểm 4 chỉ số hiệu năng bắt buộc của bộ bóc tách trên trọn bộ 25.000 bài báo (5 thành viên × 5.000 bài) tại môi trường Google Colab CPU-only, cùng thực nghiệm đối sánh `--workers 1` và `--workers 2`.
 
 ---
 

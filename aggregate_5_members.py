@@ -220,10 +220,10 @@ def per_member_benchmark_table(data_dir="data"):
         df = pd.read_csv(f)
         r = {"Thành viên": member, "Dải ID Phân công": cfg["id_range"], "Phương thức Tải": modes.get(member, "Standard")}
         
-        # Discovery
-        d = df[df.stage == "discovery"]
-        r["Discovery (s)"] = round(d.wall_time_seconds.sum(), 1) if len(d) else 0
-        r["RAM Disc (MB)"] = round(d.peak_ram_mb.max(), 1) if len(d) else 0
+        # Discovery (lấy lần chạy thành công cuối cùng để tránh cộng dồn các lượt chạy lại hoặc bị ngắt SIGINT)
+        d = df[(df.stage == "discovery") & (df.status == "success")]
+        r["Discovery (s)"] = round(float(d.iloc[-1].wall_time_seconds), 1) if len(d) else 0
+        r["RAM Disc (MB)"] = round(float(d.peak_ram_mb.max()), 1) if len(d) else 0
         
         # Download
         dl = df[df.stage == "download"]
