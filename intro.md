@@ -44,13 +44,13 @@ Tài liệu được biên soạn dưới dạng sách tương tác (Jupyter Boo
 
 - **Giai đoạn 1 — Thu thập dữ liệu:**
   - [01. Phương pháp thu thập dữ liệu](milestone1/01-methodology.ipynb): Khảo sát chi tiết bốn nguồn dữ liệu (arXiv API, OAI-PMH, Kaggle, Semantic Scholar), phân tích giới hạn tốc độ mạng, giải thuật chờ lũy thừa kết hợp nhiễu ngẫu nhiên, và quy tắc chuẩn hóa lược đồ dữ liệu.
-  - [02. Báo cáo thống kê dữ liệu thực nghiệm](milestone1/02-statistics.ipynb): Phân tích bốn chỉ số tài nguyên, bảng tổng hợp 11 chỉ số bắt buộc trên 25.000 bài báo của cả năm thành viên, đánh giá tính nhất quán của quy trình trên năm dải dữ liệu độc lập và phân loại chi tiết các trường hợp lỗi tải.
+  - [02. Báo cáo thống kê dữ liệu thực nghiệm](milestone1/02-statistics.ipynb): Phân tích bốn chỉ số tài nguyên, bảng tổng hợp 11 chỉ số cốt lõi trên 25.000 bài báo của cả năm thành viên, đánh giá tính nhất quán của quy trình trên năm dải dữ liệu độc lập và phân loại chi tiết các trường hợp lỗi tải.
   - [03. Phân tích hiệu năng chuyên sâu và kiểm định](milestone1/03-performance.ipynb): Đo lường bộ nhớ đỉnh qua nhân POSIX, tối ưu truyền luồng nhị phân, kiểm định chất lượng dữ liệu, đối sánh chéo ba nguồn siêu dữ liệu và khảo sát đặc tính mã nguồn TeX.
   - [04. Phân tích chuyên sâu dữ liệu](milestone1/04-deep-analysis.ipynb): Nghiên cứu sáu bài toán cấu trúc then chốt gồm phân bố phiên bản, cấu trúc đa tệp, định dạng thư mục trích dẫn, mật độ định danh arXiv phục vụ giai đoạn 3, phân loại lỗi và phân tích độ trễ mạng.
 - **Giai đoạn 2 — Bóc tách dữ liệu:**
   - [01. Thu thập đa tệp và bóc tách cấu trúc phân cấp](milestone2/01-parsing.ipynb): Dò tìm tệp gốc, duyệt đệ quy cây nhúng mã nguồn TeX đa tệp, loại bỏ tệp thừa, và suy luận tự động cấp bậc phân mục.
   - [02. Chuẩn hóa văn bản, công thức toán học và khử trùng lặp dữ liệu](milestone2/02-standardization.ipynb): Chuẩn hóa cú pháp LaTeX, quy chuẩn công thức toán học nội dòng và khối, sinh định danh phần tử phục vụ khử trùng lặp tự động, và đánh giá trên tập dữ liệu kiểm định gán nhãn thủ công.
-  - [03. Đánh giá hiệu năng bộ phân tích cú pháp (Parser Performance)](milestone2/03-parser-performance.ipynb): Đo kiểm 4 chỉ số hiệu năng bắt buộc của bộ bóc tách trên trọn bộ 25.000 bài báo (5 thành viên × 5.000 bài) tại môi trường Google Colab CPU-only, cùng thực nghiệm đối sánh `--workers 1` và `--workers 2`.
+  - [03. Đánh giá hiệu năng bộ phân tích cú pháp (Parser Performance)](milestone2/03-parser-performance.ipynb): Đo kiểm 4 chỉ số hiệu năng chính của bộ bóc tách trên trọn bộ 25.000 bài báo (5 thành viên × 5.000 bài) tại môi trường Google Colab CPU-only, cùng thực nghiệm đối sánh `--workers 1` và `--workers 2`.
 
 ---
 
@@ -64,7 +64,7 @@ Dự án duy trì hai kho lưu trữ tách biệt theo nguyên tắc phân tách
 
 ## 5. Nguồn gốc và giới hạn của dữ liệu
 
-### 5.1. Thời điểm thu thập (Crawl Timestamp — Q&A M1 câu 23.3)
+### 5.1. Thời điểm thu thập (Crawl Timestamp)
 
 arXiv liên tục tiếp nhận phiên bản mới (`v2`, `v3`, ...), do đó mọi số liệu trong báo cáo phản ánh ảnh chụp dữ liệu tại thời điểm thu thập của từng thành viên chứ không phải trạng thái động hiện tại của kho arXiv.
 
@@ -76,9 +76,9 @@ arXiv liên tục tiếp nhận phiên bản mới (`v2`, `v3`, ...), do đó m�
 | **Nguyễn Lê Anh Tuấn (24120153)** | `2504.07523 – 2504.12522` | 27/10 – 28/10/2026 | 13/11 – 14/11/2026 | 27/11 – 03/12/2026 (`fail = 0`) |
 | **Cáp Hửu Duy (24120177)** | `2503.11914 – 2503.16913` | 27/10 – 03/11/2026 | 13/11 – 17/11/2026 | 02/12 – 03/12/2026 (`fail = 0`) |
 
-> **Đối soát mốc thời gian (Checkpoint Reconciliation — Q&A M1 câu 23.3):** Chênh lệch đúng **96 phiên bản** giữa tổng version tải M1 đợt đối soát Colab ngày 14–16/11 (**40.485 versions**) và tổng version phân tích M2 trên kho `corpus/` (**40.389 versions**) không phải do thiếu bài hay bỏ qua dữ liệu: đối chiếu từng cặp `(arxiv_id, version)` cho thấy 100% là các phiên bản cập nhật mới (`v2` trở lên; Hoàng +24, Thư +27, Tú +25, Duy +20, Tuấn +0; không thiếu bất kỳ bản `v1` nào) được tác giả nộp bổ sung lên arXiv giữa hai thời điểm chụp.
+> **Đối soát mốc thời gian (Checkpoint Reconciliation):** Chênh lệch đúng **96 phiên bản** giữa tổng version tải M1 đợt đối soát Colab ngày 14–16/11 (**40.485 versions**) và tổng version phân tích M2 trên kho `corpus/` (**40.389 versions**) không phải do thiếu bài hay bỏ qua dữ liệu: đối chiếu từng cặp `(arxiv_id, version)` cho thấy 100% là các phiên bản cập nhật mới (`v2` trở lên; Hoàng +24, Thư +27, Tú +25, Duy +20, Tuấn +0; không thiếu bất kỳ bản `v1` nào) được tác giả nộp bổ sung lên arXiv giữa hai thời điểm chụp.
 
-### 5.2. Khôi phục tệp `.bbl` và giới hạn cú pháp `biber \entry` (Q&A M1 câu 18 & M2 câu 2)
+### 5.2. Khôi phục tệp `.bbl` và giới hạn cú pháp `biber \entry`
 
 Một bộ phận bài báo trên arXiv không nộp kèm `.bib` lẫn `\bibitem` trực tiếp trong `.tex`, mà chỉ giữ tệp `.bbl` đã biên dịch sẵn. Nhóm giữ lại `.bbl` trong kho dữ liệu và bóc trực tiếp các khối `\bibitem` từ đó, kéo tỷ lệ bài thiếu mục trích dẫn giảm từ **23,8% (1.190 bài)** xuống **9,1% (453 bài)** trên dải đối chiếu `24120053` (tương tự **9,0%** với `450/5.000` bài trên dải `24120153`).
 
