@@ -7,15 +7,22 @@ Repository riêng biệt chứa tài liệu dự án và website báo cáo xây 
 ```text
 ├── .github/workflows/
 │   └── deploy-book.yml     # Workflow GitHub Actions deploy Pages
-├── _config.yml             # Cấu hình Jupyter Book
-├── _toc.yml                # Mục lục sách
-├── intro.md                # Trang giới thiệu
+├── _config.yml                      # Cấu hình Jupyter Book
+├── _toc.yml                         # Mục lục sách
+├── aggregate_5_members.py           # Module tổng hợp nhật ký 5 thành viên (25.000 bài)
+├── intro.md                         # Trang giới thiệu, nguồn gốc và giới hạn dữ liệu
+├── data/                            # Nhật ký chuẩn hóa 5 thành viên (M1 + M2)
+├── docs/                            # Đặc tả bài toán và hướng dẫn đo kiểm Colab
 ├── milestone1/
-│   ├── 01-methodology.ipynb # Báo cáo phương pháp thu thập
-│   └── 02-statistics.ipynb  # Báo cáo phân tích hiệu năng benchmark
+│   ├── 01-methodology.ipynb         # Phương pháp thu thập dữ liệu
+│   ├── 02-statistics.ipynb          # Báo cáo thống kê trên 25.000 bài báo
+│   ├── 03-performance.ipynb         # Phân tích hiệu năng chuyên sâu và kiểm định
+│   └── 04-deep-analysis.ipynb       # Phân tích chuyên sâu cấu trúc dữ liệu
 ├── milestone2/
-│   └── reserved.md         # Dành sẵn cho Milestone 2
-├── requirements.txt        # Thư viện build sách
+│   ├── 01-parsing.ipynb             # Thu thập đa tệp và bóc tách phân cấp (25.000 bài)
+│   ├── 02-standardization.ipynb     # Chuẩn hóa văn bản, toán học và khử trùng lặp
+│   └── 03-parser-performance.ipynb  # Benchmark parser Colab CPU-only (25.000 bài)
+├── requirements.txt                 # Thư viện build sách
 └── README.md
 ```
 
