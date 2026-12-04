@@ -76,6 +76,8 @@ arXiv liên tục tiếp nhận phiên bản mới (`v2`, `v3`, ...), do đó m�
 | **Nguyễn Lê Anh Tuấn (24120153)** | `2504.07523 – 2504.12522` | 27/10 – 28/10/2026 | 13/11 – 14/11/2026 | 27/11 – 03/12/2026 |
 | **Cáp Hửu Duy (24120177)** | `2503.11914 – 2503.16913` | 27/10 – 03/11/2026 | 13/11 – 17/11/2026 | 02/12 – 03/12/2026 |
 
+> **Đối soát mốc thời gian (Checkpoint Reconciliation — Q&A M1 câu 23.3):** Chênh lệch 96 phiên bản giữa tổng version tải M1 đợt đối soát Colab ngày 14–16/11 (**40.485 versions**) và tổng version phân tích M2 trên kho `corpus/` chụp cuối tháng 10 – đầu tháng 11 (**40.389 versions**) phản ánh đúng các phiên bản mới (`v2`, `v3`...) được tác giả nộp bổ sung lên arXiv giữa hai thời điểm chụp.
+
 ### 5.2. Tệp `.bbl` và giới hạn định dạng `biber \entry` (Q&A M1 câu 18 & M2 câu 2)
 
 Một bộ phận bài báo trên arXiv không nộp kèm `.bib` lẫn `\bibitem` trực tiếp trong `.tex`, mà chỉ giữ tệp `.bbl` đã biên dịch sẵn. Nhóm giữ lại `.bbl` trong kho dữ liệu và bóc trực tiếp các khối `\bibitem` từ đó, kéo tỷ lệ bài thiếu mục trích dẫn giảm từ **23,8%** xuống **~9,0%–9,1%**.
