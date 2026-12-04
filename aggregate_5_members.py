@@ -210,7 +210,7 @@ def per_member_benchmark_table(data_dir="data"):
         "Ngọc Hoàng 24120053": "Standard (Continuous single run)",
         "Minh Thư 24120144": "Streaming (--stream, Zero-disk)",
         "Thanh Tú 24120152": "Standard (Resumed 3 runs)",
-        "Hửu Duy 24120177": "Standard (Segmented crawl)",
+        "Hửu Duy 24120177": "Standard (Segmented — chỉ còn log benchmark phiên cuối; log HTTP gốc duy_download.csv = 11,80h)",
     }
     rows = []
     for member, cfg in MEMBERS.items():
